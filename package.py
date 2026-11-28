@@ -84,6 +84,83 @@ VOICES += [
     for name, (model, config, digest) in DRIVE_FILES.items()
 ]
 
+# Giọng nữ tiếng Việt trên Hugging Face, chọn từ danh sách PiperHub
+# (https://piperhub.org/vi/voices/language/vi/?traits=female) ngày 2026-11-28, ghim commit.
+# Đã bỏ: bản sao giọng đã có (cùng md5 hoặc giống giọng từ 0,9 theo wespeaker), giọng nhái
+# người nổi tiếng (Mỹ Tâm, Ngọc Huyền...), giọng nhiều người nói, giọng đọc sai nhiều.
+# Bản web tải thẳng model trên Hugging Face (có CORS) nên không đưa lên nhánh web.
+# (id, tên, URL model, URL cấu hình, md5 của .onnx)
+HF_FILES = [
+    ('vi_VN-tv12-medium', 'TV12',
+     'https://huggingface.co/Phamhapaa1/Model-Piper/resolve/72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912/Model/TV12.onnx',
+     'https://huggingface.co/Phamhapaa1/Model-Piper/resolve/72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912/Model/piper.onnx.json',
+     '9b83286ceca3f6aaec14d93a377b43c7'),
+    ('vi_VN-bongcuc-medium', 'Bông Cúc',
+     'https://huggingface.co/Phamhapaa1/Model-Piper/resolve/72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912/Model/B%C3%B4ng%20C%C3%BAc%F0%9F%92%9D.onnx',
+     'https://huggingface.co/Phamhapaa1/Model-Piper/resolve/72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912/Model/piper.onnx.json',
+     '0f0202886845e7ed36aa79a9fb5d7e08'),
+    ('vi_VN-nuphothong-medium', 'Giọng nữ phổ thông',
+     'https://huggingface.co/vongocanhthi/acut-piper-vietnamese/resolve/e70267ed9e3f98f5734640f55b5d625284033ee3/piper/vi/vi_VN/giong_nu_pho_thong/medium/vi_VN-giong_nu_pho_thong-medium.onnx',
+     'https://huggingface.co/vongocanhthi/acut-piper-vietnamese/resolve/e70267ed9e3f98f5734640f55b5d625284033ee3/piper/vi/vi_VN/giong_nu_pho_thong/medium/vi_VN-giong_nu_pho_thong-medium.onnx.json',
+     '640f38a151951bf6d4e0a7f8cdf7b227'),
+    ('vi_VN-doanhdoanh-medium', 'Doanh Doanh',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/doanhdoanh.onnx',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/doanhdoanh.onnx.json',
+     '66ab791ad806113dee14fb3e9f7b5cee'),
+    ('vi_VN-dungdien-medium', 'Dung Điền',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/dungdien.onnx',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/dungdien.onnx.json',
+     '8ea4ff4f1fc6029be22f523ecf8c56f4'),
+    ('vi_VN-hoaimy-medium', 'Hoài My',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/hoaimy.onnx',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/hoaimy.onnx.json',
+     'acb95850ea8c338cf695a28df4e4af4c'),
+    ('vi_VN-huyenngoc-medium', 'Huyền Ngọc',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/huyenngoc.onnx',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/huyenngoc.onnx.json',
+     'bacd3edefab5ed6db886dc05aaf396b2'),
+    ('vi_VN-leyen-medium', 'Lê Yến',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/leyen.onnx',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/leyen.onnx.json',
+     '44b71e7fb36ff5238573ecf83f5612b2'),
+    ('vi_VN-mailinh-medium', 'Mai Linh',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/mailinh250626.onnx',
+     'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/mailinh250626.onnx.json',
+     '8b5a1ab9ea2bbeea0965f763e122ee01'),
+    ('vi_VN-tt-medium', 'TT',
+     'https://huggingface.co/hoangquocviet/PIPER_MODELS/resolve/96b25117512ae9b1a79e70900827d73c5404803b/Tt.onnx',
+     'https://huggingface.co/hoangquocviet/PIPER_MODELS/resolve/96b25117512ae9b1a79e70900827d73c5404803b/Tt.onnx.json',
+     'c43b9677db9107a3510cb9aa89f8a229'),
+    ('vi_VN-mwe-medium', 'Mwe',
+     'https://huggingface.co/hoangquocviet/PIPER_MODELS/resolve/96b25117512ae9b1a79e70900827d73c5404803b/Mwe.onnx',
+     'https://huggingface.co/hoangquocviet/PIPER_MODELS/resolve/96b25117512ae9b1a79e70900827d73c5404803b/Mwe.onnx.json',
+     'dfc4a33125f336de13774d80cecac7e6'),
+    ('vi_VN-nh-medium', 'NH',
+     'https://huggingface.co/hoangquocviet/PIPER_MODELS/resolve/96b25117512ae9b1a79e70900827d73c5404803b/NH.onnx',
+     'https://huggingface.co/hoangquocviet/PIPER_MODELS/resolve/96b25117512ae9b1a79e70900827d73c5404803b/NH.onnx.json',
+     '371c5b29d62370c796c7ae7101e513e3'),
+]
+HF_LICENSE = {
+    'Phamhapaa1/Model-Piper': 'Apache-2.0',
+    'congchualong/piper-voices': 'Apache-2.0',
+    'vongocanhthi/acut-piper-vietnamese': 'ghi "other", không nói rõ',
+    'hoangquocviet/PIPER_MODELS': 'không ghi giấy phép',
+}
+
+
+def _hf_card(label, model):
+    repo = '/'.join(model.split('/')[3:5])
+    return (f'Giọng Piper tiếng Việt "{label}" (giọng nữ).\n'
+            f'Nguồn: https://huggingface.co/{repo} (liệt kê trên PiperHub). '
+            f'Giấy phép: {HF_LICENSE.get(repo, "không rõ")}.\n')
+
+
+VOICES += [
+    {'id': vid, 'model': model, 'config': config, 'md5': digest, 'web': False,
+      'card': _hf_card(label, model)}
+    for vid, label, model, config, digest in HF_FILES
+]
+
 CARD_FOOTER = ('\nĐóng gói lại cho sherpa-onnx để dùng trong app LibriAudio: thêm metadata '
                'sherpa-onnx vào .onnx, tạo tokens.txt từ phoneme_id_map, kèm espeak-ng-data của gói '
                'vits-piper-vi_VN-vais1000-medium. Không đổi trọng số.\n')
@@ -133,7 +210,7 @@ def package(voice, espeak_dir, out_dir, work):
         fetch(drive_url(voice['drive_config']), config_path)
     else:
         fetch(voice['model'], raw)
-        fetch(voice['model'] + '.json', config_path)
+        fetch(voice.get('config', voice['model'] + '.json'), config_path)
     digest = md5(raw)
     print(f'{vid}: md5 {digest}', flush=True)
     if voice.get('md5') and digest != voice['md5']:
@@ -164,16 +241,21 @@ def package(voice, espeak_dir, out_dir, work):
     shutil.copytree(espeak_dir, os.path.join(dest, 'espeak-ng-data'))
 
     # Bản web: model gốc và cấu hình, workflow đưa lên nhánh web
-    # (raw.githubusercontent.com cho phép CORS)
-    web_dir = os.path.join(out_dir, 'web')
-    os.makedirs(web_dir, exist_ok=True)
-    shutil.copy(raw, os.path.join(web_dir, f'{vid}.onnx'))
-    shutil.copy(config_path, os.path.join(web_dir, f'{vid}.onnx.json'))
+    # (raw.githubusercontent.com cho phép CORS). Giọng trên Hugging Face thì web tải thẳng.
+    if voice.get('web', True):
+        _copy_web(raw, config_path, vid, out_dir)
 
     archive = os.path.join(out_dir, f'{name}.tar.bz2')
     with tarfile.open(archive, 'w:bz2') as tar:
         tar.add(dest, arcname=name)
     print('Xong', archive, flush=True)
+
+
+def _copy_web(raw, config_path, vid, out_dir):
+    web_dir = os.path.join(out_dir, 'web')
+    os.makedirs(web_dir, exist_ok=True)
+    shutil.copy(raw, os.path.join(web_dir, f'{vid}.onnx'))
+    shutil.copy(config_path, os.path.join(web_dir, f'{vid}.onnx.json'))
 
 
 def main():
