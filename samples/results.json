@@ -1,0 +1,1157 @@
+[
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 235,
+  "name": "phamhapaa1--bong-cuc",
+  "repo": "Phamhapaa1/Model-Piper",
+  "sha": "72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912",
+  "file": "Model/Bông Cúc💝.onnx",
+  "config": "Model/piper.onnx.json",
+  "md5": "0f0202886845e7ed36aa79a9fb5d7e08",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.821,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.755,
+    "vi_VN-maiphuong-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.88,
+    "congchualong--hoaimy"
+   ],
+   [
+    0.847,
+    "hoangquocviet--yan2901"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 216,
+  "name": "phamhapaa1--hong-hanh",
+  "repo": "Phamhapaa1/Model-Piper",
+  "sha": "72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912",
+  "file": "Model/Hồng Hạnh❤️.onnx",
+  "config": "Model/piper.onnx.json",
+  "md5": "e2fd72aeef33c5de58a2f858aad5bb1c",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.907,
+    "vi_VN-vais1000-medium"
+   ],
+   [
+    0.859,
+    "vi_VN-maiphuong-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.914,
+    "phamhapaa1--tv11"
+   ],
+   [
+    0.912,
+    "phamhapaa1--tv12"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 209,
+  "name": "phamhapaa1--tv11",
+  "repo": "Phamhapaa1/Model-Piper",
+  "sha": "72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912",
+  "file": "Model/TV11.onnx",
+  "config": "Model/piper.onnx.json",
+  "md5": "a18ea17db542120a44a53ba85298aae0",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.877,
+    "vi_VN-vais1000-medium"
+   ],
+   [
+    0.872,
+    "vi_VN-maiphuong-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.995,
+    "phamhapaa1--tv12"
+   ],
+   [
+    0.923,
+    "congchualong--cuc"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 211,
+  "name": "phamhapaa1--tv12",
+  "repo": "Phamhapaa1/Model-Piper",
+  "sha": "72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912",
+  "file": "Model/TV12.onnx",
+  "config": "Model/piper.onnx.json",
+  "md5": "9b83286ceca3f6aaec14d93a377b43c7",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.885,
+    "vi_VN-maiphuong-medium"
+   ],
+   [
+    0.884,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.995,
+    "phamhapaa1--tv11"
+   ],
+   [
+    0.92,
+    "congchualong--cuc"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 266,
+  "name": "phamhapaa1--yan",
+  "repo": "Phamhapaa1/Model-Piper",
+  "sha": "72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912",
+  "file": "Model/Yan 🩵.onnx",
+  "config": "Model/piper.onnx.json",
+  "md5": "8f5a0d0db1831c336890e04974ced7ca",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.965,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.763,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.973,
+    "hoangquocviet--yan3d"
+   ],
+   [
+    0.969,
+    "hoangquocviet--yan2901"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 188,
+  "name": "laonama--calmwoman3688",
+  "repo": "laonama/viet-pipertts",
+  "sha": "542b0d098b231978f819c9a95709e3bb8aa3b6fd",
+  "file": "vn/calmwoman3688.onnx",
+  "config": "vn/calmwoman3688.onnx.json",
+  "md5": "e4f818f03ab91e4125b3c2f1b057488a",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.977,
+    "vi_VN-deepman3909-medium"
+   ],
+   [
+    0.726,
+    "vi_VN-lacphi-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.739,
+    "hoangquocviet--lac-phi"
+   ],
+   [
+    0.737,
+    "hoangquocviet--mwe"
+   ]
+  ]
+ },
+ {
+  "wer": 14,
+  "wer_nodia": 14,
+  "f0": 109,
+  "name": "laonama--kinhphat",
+  "repo": "laonama/viet-pipertts",
+  "sha": "542b0d098b231978f819c9a95709e3bb8aa3b6fd",
+  "file": "vn/kinhphat.onnx",
+  "config": "vn/kinhphat.onnx.json",
+  "md5": "57a9c9753c87f26d51a74e59a72f5859",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.814,
+    "vi_VN-thientam-medium"
+   ],
+   [
+    0.727,
+    "vi_VN-minhquang-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.748,
+    "congchualong--namtutin"
+   ],
+   [
+    0.728,
+    "hoangquocviet--tieu"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 185,
+  "name": "vongocanhthi--vi-vn-giong-nu-pho-thong-medium",
+  "repo": "vongocanhthi/acut-piper-vietnamese",
+  "sha": "e70267ed9e3f98f5734640f55b5d625284033ee3",
+  "file": "piper/vi/vi_VN/giong_nu_pho_thong/medium/vi_VN-giong_nu_pho_thong-medium.onnx",
+  "config": "piper/vi/vi_VN/giong_nu_pho_thong/medium/vi_VN-giong_nu_pho_thong-medium.onnx.json",
+  "md5": "640f38a151951bf6d4e0a7f8cdf7b227",
+  "license": "other",
+  "espeak": "vi",
+  "piper": "1.0.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.851,
+    "vi_VN-maiphuong-medium"
+   ],
+   [
+    0.751,
+    "vi_VN-phuongtrang-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.86,
+    "phamhapaa1--tv12"
+   ],
+   [
+    0.856,
+    "hoangquocviet--lac-phi"
+   ]
+  ]
+ },
+ {
+  "wer": 8,
+  "wer_nodia": 7,
+  "f0": 160,
+  "name": "vongocanhthi--vi-vn-thanh-nien-tu-tin-medium",
+  "repo": "vongocanhthi/acut-piper-vietnamese",
+  "sha": "e70267ed9e3f98f5734640f55b5d625284033ee3",
+  "file": "piper/vi/vi_VN/thanh_nien_tu_tin/medium/vi_VN-thanh_nien_tu_tin-medium.onnx",
+  "config": "piper/vi/vi_VN/thanh_nien_tu_tin/medium/vi_VN-thanh_nien_tu_tin-medium.onnx.json",
+  "md5": "40a361965c45cb4b981cd1446cd40671",
+  "license": "other",
+  "espeak": "vi",
+  "piper": "1.0.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.817,
+    "vi_VN-manhdung-medium"
+   ],
+   [
+    0.805,
+    "vi_VN-minhquang-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.972,
+    "congchualong--namtutin"
+   ],
+   [
+    0.801,
+    "hoangquocviet--tieu"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 2,
+  "f0": 201,
+  "name": "congchualong--cuc",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "cuc.onnx",
+  "config": "doanhdoanh.onnx.json",
+  "md5": "2034efc43c4207d16258251c4228691d",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.858,
+    "vi_VN-maiphuong-medium"
+   ],
+   [
+    0.833,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.923,
+    "phamhapaa1--tv11"
+   ],
+   [
+    0.92,
+    "phamhapaa1--tv12"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 248,
+  "name": "congchualong--doanhdoanh",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "doanhdoanh.onnx",
+  "config": "doanhdoanh.onnx.json",
+  "md5": "66ab791ad806113dee14fb3e9f7b5cee",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.817,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.735,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.888,
+    "congchualong--dungdien"
+   ],
+   [
+    0.869,
+    "hoangquocviet--nh"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 237,
+  "name": "congchualong--dungdien",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "dungdien.onnx",
+  "config": "dungdien.onnx.json",
+  "md5": "8ea4ff4f1fc6029be22f523ecf8c56f4",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.784,
+    "vi_VN-vais1000-medium"
+   ],
+   [
+    0.773,
+    "vi_VN-yannew-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.888,
+    "congchualong--doanhdoanh"
+   ],
+   [
+    0.887,
+    "congchualong--cuc"
+   ]
+  ]
+ },
+ {
+  "wer": 4,
+  "wer_nodia": 3,
+  "f0": 93,
+  "name": "congchualong--duyoryx",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "duyoryx.onnx",
+  "config": "duyoryx.onnx.json",
+  "md5": "840b91127a8f17bd332bad3bb565bc9e",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    1.0,
+    "vi_VN-duyoryx3175-medium"
+   ],
+   [
+    0.462,
+    "vi_VN-manhdung-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.513,
+    "hoangquocviet--tieu"
+   ],
+   [
+    0.478,
+    "laonama--kinhphat"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 239,
+  "name": "congchualong--hoaimy",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "hoaimy.onnx",
+  "config": "hoaimy.onnx.json",
+  "md5": "acb95850ea8c338cf695a28df4e4af4c",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.813,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.717,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.88,
+    "phamhapaa1--bong-cuc"
+   ],
+   [
+    0.834,
+    "hoangquocviet--nh"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 244,
+  "name": "congchualong--hongtuyen",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "hongtuyen.onnx",
+  "config": "hongtuyen.onnx.json",
+  "md5": "4c0a0f441fc6c518b8cc41732017ae88",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.887,
+    "vi_VN-thanhphuong2-medium"
+   ],
+   [
+    0.798,
+    "vi_VN-infore-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.992,
+    "congchualong--huyenngoc"
+   ],
+   [
+    0.858,
+    "hoangquocviet--mwe"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 2,
+  "f0": 239,
+  "name": "congchualong--huyenngoc",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "huyenngoc.onnx",
+  "config": "huyenngoc.onnx.json",
+  "md5": "bacd3edefab5ed6db886dc05aaf396b2",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.869,
+    "vi_VN-thanhphuong2-medium"
+   ],
+   [
+    0.78,
+    "vi_VN-minhthu-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.992,
+    "congchualong--hongtuyen"
+   ],
+   [
+    0.844,
+    "hoangquocviet--mwe"
+   ]
+  ]
+ },
+ {
+  "wer": 5,
+  "wer_nodia": 4,
+  "f0": 247,
+  "name": "congchualong--leyen",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "leyen.onnx",
+  "config": "leyen.onnx.json",
+  "md5": "44b71e7fb36ff5238573ecf83f5612b2",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.89,
+    "vi_VN-vais1000-medium"
+   ],
+   [
+    0.834,
+    "vi_VN-yannew-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.9,
+    "phamhapaa1--hong-hanh"
+   ],
+   [
+    0.886,
+    "hoangquocviet--nh"
+   ]
+  ]
+ },
+ {
+  "wer": 5,
+  "wer_nodia": 5,
+  "f0": 203,
+  "name": "congchualong--mailinh250626",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "mailinh250626.onnx",
+  "config": "mailinh250626.onnx.json",
+  "md5": "8b5a1ab9ea2bbeea0965f763e122ee01",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.0.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.752,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.73,
+    "vi_VN-deepman3909-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.776,
+    "hoangquocviet--mwe"
+   ],
+   [
+    0.756,
+    "hoangquocviet--lac-phi"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 209,
+  "name": "congchualong--maiphuong",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "maiphuong.onnx",
+  "config": "maiphuong.onnx.json",
+  "md5": "7638acacdd69a68519ee14ca2fe38ddd",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    1.0,
+    "vi_VN-maiphuong-medium"
+   ],
+   [
+    0.831,
+    "vi_VN-misuka-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.885,
+    "phamhapaa1--tv12"
+   ],
+   [
+    0.872,
+    "phamhapaa1--tv11"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 157,
+  "name": "congchualong--namminh",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "namminh.onnx",
+  "config": "namminh.onnx.json",
+  "md5": "9f5b5738f34b81814c8dfa2f3a37565c",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.739,
+    "vi_VN-thientam-medium"
+   ],
+   [
+    0.732,
+    "vi_VN-manhdung-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.733,
+    "hoangquocviet--tieu"
+   ],
+   [
+    0.718,
+    "laonama--kinhphat"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 162,
+  "name": "congchualong--namtutin",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "namtutin.onnx",
+  "config": "namtutin.onnx.json",
+  "md5": "7cfd8e6aac290e5096a422f034ae7b38",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.822,
+    "vi_VN-manhdung-medium"
+   ],
+   [
+    0.79,
+    "vi_VN-minhquang-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.972,
+    "vongocanhthi--vi-vn-thanh-nien-tu-tin-medium"
+   ],
+   [
+    0.781,
+    "hoangquocviet--tieu"
+   ]
+  ]
+ },
+ {
+  "wer": 6,
+  "wer_nodia": 3,
+  "f0": 118,
+  "name": "congchualong--taian2",
+  "repo": "congchualong/piper-voices",
+  "sha": "f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2",
+  "file": "taian2.onnx",
+  "config": "doanhdoanh.onnx.json",
+  "md5": "9aa97034a7ee83af8ff7198be4ea7caa",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.994,
+    "vi_VN-taian4-medium"
+   ],
+   [
+    0.842,
+    "vi_VN-chieuthanh-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.659,
+    "laonama--kinhphat"
+   ],
+   [
+    0.635,
+    "congchualong--namminh"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 227,
+  "name": "nmh19xx--lacphi",
+  "repo": "nmh19xx/mhtools-piper-voices",
+  "sha": "e9e65802688648ffe6195493681df01cf248dd5d",
+  "file": "lacphi.onnx",
+  "config": "lacphi.onnx.json",
+  "md5": "ec8206c3051af6d8cdebc6e741ec1d33",
+  "license": "apache-2.0",
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    1.0,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.736,
+    "vi_VN-deepman3909-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.894,
+    "hoangquocviet--lac-phi"
+   ],
+   [
+    0.84,
+    "hoangquocviet--mwe"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 243,
+  "name": "hoangquocviet--01",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "01.onnx",
+  "config": "01.onnx.json",
+  "md5": "4586493457da25749ca842475c2933fd",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.823,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.773,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.994,
+    "hoangquocviet--tt"
+   ],
+   [
+    0.992,
+    "hoangquocviet--lac"
+   ]
+  ]
+ },
+ {
+  "wer": 4,
+  "wer_nodia": 4,
+  "f0": 246,
+  "name": "hoangquocviet--lac",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Lac.onnx",
+  "config": "Lac.onnx.json",
+  "md5": "b8d291d878d7714f07d557897faaf417",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.82,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.765,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.992,
+    "hoangquocviet--01"
+   ],
+   [
+    0.99,
+    "hoangquocviet--tt"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 228,
+  "name": "hoangquocviet--lac-phi",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Lạc Phi✓™®.onnx",
+  "config": "Lạc Phi✓™®.onnx.json",
+  "md5": "f7598e6bf68fe5b6a7df28bcbe5f0c1a",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.894,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.851,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.899,
+    "hoangquocviet--tt"
+   ],
+   [
+    0.894,
+    "nmh19xx--lacphi"
+   ]
+  ]
+ },
+ {
+  "wer": 9,
+  "wer_nodia": 9,
+  "f0": 256,
+  "name": "hoangquocviet--mai",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Mai.onnx",
+  "config": "Mai.onnx.json",
+  "md5": "20c801949f2b5edf0b6634ead639faa7",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.851,
+    "vi_VN-infore-medium"
+   ],
+   [
+    0.838,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.865,
+    "congchualong--leyen"
+   ],
+   [
+    0.827,
+    "hoangquocviet--yan3d"
+   ]
+  ]
+ },
+ {
+  "wer": 2,
+  "wer_nodia": 2,
+  "f0": 260,
+  "name": "hoangquocviet--mwe",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Mwe.onnx",
+  "config": "Mwe.onnx.json",
+  "md5": "dfc4a33125f336de13774d80cecac7e6",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.84,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.837,
+    "vi_VN-minhthu-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.858,
+    "congchualong--hongtuyen"
+   ],
+   [
+    0.844,
+    "congchualong--huyenngoc"
+   ]
+  ]
+ },
+ {
+  "wer": 4,
+  "wer_nodia": 3,
+  "f0": 236,
+  "name": "hoangquocviet--nh",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "NH.onnx",
+  "config": "NH.onnx.json",
+  "md5": "371c5b29d62370c796c7ae7101e513e3",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.877,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.863,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.893,
+    "hoangquocviet--yan3d"
+   ],
+   [
+    0.886,
+    "congchualong--leyen"
+   ]
+  ]
+ },
+ {
+  "wer": 10,
+  "wer_nodia": 10,
+  "f0": 157,
+  "name": "hoangquocviet--tieu",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Tiếu✓.onnx",
+  "config": "Tiếu✓.onnx.json",
+  "md5": "df5df05782aff00ae36f700f7af07c12",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.0.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.834,
+    "vi_VN-manhdung-medium"
+   ],
+   [
+    0.805,
+    "vi_VN-minhkhang-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.801,
+    "vongocanhthi--vi-vn-thanh-nien-tu-tin-medium"
+   ],
+   [
+    0.781,
+    "congchualong--namtutin"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 238,
+  "name": "hoangquocviet--tt",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Tt.onnx",
+  "config": "Tt.onnx.json",
+  "md5": "c43b9677db9107a3510cb9aa89f8a229",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.819,
+    "vi_VN-lacphi-medium"
+   ],
+   [
+    0.789,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.994,
+    "hoangquocviet--01"
+   ],
+   [
+    0.99,
+    "hoangquocviet--lac"
+   ]
+  ]
+ },
+ {
+  "wer": 3,
+  "wer_nodia": 3,
+  "f0": 270,
+  "name": "hoangquocviet--yan3d",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "Yan3D✓.onnx",
+  "config": "Yan3D✓.onnx.json",
+  "md5": "e082946fda4906397f05934bbcf7ee9c",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.3.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.994,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.772,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.996,
+    "hoangquocviet--yan2901"
+   ],
+   [
+    0.973,
+    "phamhapaa1--yan"
+   ]
+  ]
+ },
+ {
+  "wer": 4,
+  "wer_nodia": 4,
+  "f0": 268,
+  "name": "hoangquocviet--yan2901",
+  "repo": "hoangquocviet/PIPER_MODELS",
+  "sha": "96b25117512ae9b1a79e70900827d73c5404803b",
+  "file": "yan2901.onnx",
+  "config": "yan2901.onnx (1).json",
+  "md5": "3c0f67844e70a7b22991ea9f1aef1627",
+  "license": null,
+  "espeak": "vi",
+  "piper": "1.0.0",
+  "sr": 22050,
+  "nearest": [
+   [
+    0.993,
+    "vi_VN-yannew-medium"
+   ],
+   [
+    0.766,
+    "vi_VN-vais1000-medium"
+   ]
+  ],
+  "near_new": [
+   [
+    0.996,
+    "hoangquocviet--yan3d"
+   ],
+   [
+    0.969,
+    "phamhapaa1--yan"
+   ]
+  ]
+ }
+]
