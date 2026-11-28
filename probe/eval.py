@@ -84,7 +84,7 @@ def evaluate(name, model, tokens, sample=True):
     if sample:
         import soundfile as sf
         wav = f'{W}/{name}.wav'; sf.write(wav, np.concatenate(allwav), sr)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-b:a', '64k', f'{OUT}/{name}.mp3'], check=True)
+        import imageio_ffmpeg; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-loglevel', 'error', '-y', '-i', wav, '-b:a', '64k', f'{OUT}/{name}.mp3'], check=True)
     return dict(wer=round(100 * w1 / len(SENT)), wer_nodia=round(100 * w2 / len(SENT)), f0=round(float(np.median(f0s))) if f0s else 0), e
 
 def prepare(raw, config_path, dest_dir):

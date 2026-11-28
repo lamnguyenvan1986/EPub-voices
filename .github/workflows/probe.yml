@@ -12,8 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install onnx sherpa-onnx==1.13.8 librosa soundfile numpy
-      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: pip install onnx sherpa-onnx==1.13.8 librosa soundfile numpy imageio-ffmpeg
       - run: python3 probe/eval.py 2> err.log; tail -5 err.log
       - name: Đẩy mẫu nghe lên nhánh
         run: |
