@@ -13,9 +13,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install onnx sherpa-onnx==1.13.8 librosa soundfile numpy
-      - run: python3 probe/eval.py
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: python3 probe/eval.py 2> err.log; tail -5 err.log
       - name: Đẩy mẫu nghe lên nhánh
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add samples && git commit -qm "chore: mẫu giọng PiperHub" && git push -q origin HEAD:claude/probe-piperhub-samples -f
+          git add samples && rm -f err.log && git commit -qm "chore: mẫu giọng PiperHub" && git push -q origin HEAD:claude/probe-piperhub-samples -f
