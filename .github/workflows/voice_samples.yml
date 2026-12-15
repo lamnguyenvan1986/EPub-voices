@@ -1,0 +1,38 @@
+# Tạo file nghe thử (MP3 vài giây) cho từng giọng offline có sẵn của LibriAudio
+# (samples/make_samples.py) và đưa lên nhánh "samples". App phát file này khi bấm
+# "Nghe thử" trên giọng chưa tải:
+#   https://raw.githubusercontent.com/lamnguyenvan1986/EPub-voices/samples/<id>.mp3
+# Nhánh samples chỉ giữ một commit, mỗi lần chạy ghi đè.
+name: Voice samples
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - samples/**
+      - .github/workflows/voice_samples.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sherpa-onnx==1.13.8 imageio-ffmpeg numpy
+      - run: python3 samples/make_samples.py build/samples
+      - name: Đưa file nghe thử lên nhánh samples
+        run: |
+          cd build/samples
+          git init -q -b samples
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf 'File nghe thử giọng offline của LibriAudio (do workflow voice_samples.yml tạo, đừng sửa tay).\n' > README.md
+          git add -A
+          git commit -q -m "File nghe thử giọng offline"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" samples
