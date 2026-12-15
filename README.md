@@ -10,3 +10,4 @@ Repo này để công khai để app tải giọng không cần đăng nhập; c
 
 Nguồn và giấy phép của từng giọng ghi trong file `MODEL_CARD` trong mỗi gói.
 Danh sách giọng phải khớp `offlineViVoices` trong `lib/services/neural_tts/offline_voices.dart` của app.
+- `samples/make_samples.py` + `.github/workflows/voice_samples.yml`: đọc một câu bằng từng giọng có sẵn của app (`samples/voices.json`, cả giọng tiếng Việt và ngôn ngữ khác), lưu thành MP3 khoảng 25 KB và đưa lên nhánh `samples`. App phát file `https://raw.githubusercontent.com/lamnguyenvan1986/EPub-voices/samples/<id>.mp3` khi bấm "Nghe thử" trên giọng chưa tải. Thêm giọng trong app thì thêm dòng vào `samples/voices.json`.
