@@ -1,0 +1,40 @@
+# Tạo bản nén int8 của model giọng offline cho bản web LibriAudio (int8/quantize_web.py)
+# và đưa lên nhánh "web-int8". App web tải:
+#   https://raw.githubusercontent.com/lamnguyenvan1986/EPub-voices/web-int8/<id>.onnx
+# Nhánh web-int8 chỉ giữ một commit, mỗi lần chạy ghi đè.
+name: Web int8 voices
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - int8/**
+      - samples/voices.json
+      - .github/workflows/web_int8.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  int8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install onnxruntime onnx numpy
+      - run: python3 int8/quantize_web.py build/web-int8 2>&1 | grep -v -e '^WARNING' -e 'shape inference'
+      - name: Đưa model nén lên nhánh web-int8
+        run: |
+          cd build/web-int8
+          ls -la
+          git init -q -b web-int8
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf 'Model giọng offline nén int8 cho bản web LibriAudio (do workflow web_int8.yml tạo, đừng sửa tay).\n' > README.md
+          git add -A
+          git commit -q -m "Model giọng nén int8 cho web"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" web-int8
