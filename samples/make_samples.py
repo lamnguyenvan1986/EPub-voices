@@ -10,7 +10,11 @@ thử), lấy từ lib/services/neural_tts/offline_voices.dart của repo app. T
 trong app thì thêm dòng vào đây.
 
 Cách chạy: python3 make_samples.py <thư mục ra> [id ...]
-Cần: pip install sherpa-onnx==1.13.8 imageio-ffmpeg numpy
+Cần: pip install sherpa-onnx==2.0.4 imageio-ffmpeg numpy
+
+Từ sherpa-onnx 2.0 không còn espeak-ng: mỗi giọng đọc bằng lexicon (trường "lexicon"
+trong voices.json), giọng tiếng Việt và tiếng Anh Mỹ thêm luật TN ("tn"). Giọng có
+"lexicon": null (tiếng Anh Anh) được bỏ qua, app cũng ẩn các giọng này.
 """
 
 import json
@@ -46,24 +50,40 @@ def download(url: str, dest: Path) -> None:
 
 
 def synthesize(voice: dict, work: Path) -> tuple[np.ndarray, int]:
+    voice_dir = work / 'voice'
+    voice_dir.mkdir()
     archive = work / 'voice.tar.bz2'
     download(voice['url'], archive)
     with tarfile.open(archive) as tar:
-        tar.extractall(work, filter='data')
+        tar.extractall(voice_dir, filter='data')
     archive.unlink()
-    folder = next(p for p in work.iterdir() if p.is_dir())
+    folder = next(p for p in voice_dir.iterdir() if p.is_dir())
     model = folder / f"{voice['id']}.onnx"
     if not model.exists():
         model = next(folder.glob('*.onnx'))
+
+    lexicon = work / 'lexicon.txt'
+    download(voice['lexicon'], lexicon)
+    rule_fsts = ''
+    if voice.get('tn'):
+        tn_dir = work / 'tn'
+        tn_dir.mkdir()
+        tn_archive = work / 'tn.tar.bz2'
+        download(voice['tn']['url'], tn_archive)
+        with tarfile.open(tn_archive) as tar:
+            tar.extractall(tn_dir, filter='data')
+        rule_fsts = str(tn_dir / voice['tn']['path'])
+
     config = sherpa_onnx.OfflineTtsConfig(
         model=sherpa_onnx.OfflineTtsModelConfig(
             vits=sherpa_onnx.OfflineTtsVitsModelConfig(
                 model=str(model),
                 tokens=str(folder / 'tokens.txt'),
-                data_dir=str(folder / 'espeak-ng-data'),
+                lexicon=str(lexicon),
             ),
             num_threads=2,
         ),
+        rule_fsts=rule_fsts,
     )
     tts = sherpa_onnx.OfflineTts(config)
     text = VI_TEXT if voice['language'] == 'vi' else voice['text']
@@ -107,9 +127,11 @@ def main() -> None:
     for voice in voices:
         if only and voice['id'] not in only:
             continue
+        if not voice.get('lexicon'):
+            print(f"{voice['id']}: bỏ qua, chưa có lexicon", flush=True)
+            continue
         print(f"{voice['id']}", flush=True)
-        # Mỗi giọng một tiến trình: espeak-ng trong sherpa-onnx chỉ khởi tạo một lần,
-        # giữ thư mục espeak-ng-data của giọng đầu tiên (đã xoá) cho các giọng sau.
+        # Mỗi giọng một tiến trình để một lỗi không kéo theo các giọng sau.
         result = subprocess.run(
             [sys.executable, '-I', __file__, '--one', voice['id'], str(out)])
         if result.returncode != 0:
