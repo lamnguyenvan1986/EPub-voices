@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install sherpa-onnx==1.13.8 imageio-ffmpeg numpy
+      - run: pip install sherpa-onnx==2.0.4 imageio-ffmpeg numpy
       - run: python3 samples/make_samples.py build/samples
       - name: Đưa file nghe thử lên nhánh samples
         run: |
