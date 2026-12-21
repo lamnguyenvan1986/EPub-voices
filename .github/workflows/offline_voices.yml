@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - package.py
+      - pinyin/**
       - .github/workflows/offline_voices.yml
   workflow_dispatch:
 
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install onnx
+      - run: pip install onnx pypinyin==0.56.0
       - run: python3 package.py build/offline_voices
       - name: Đưa lên bản phát hành tts-voices
         env:

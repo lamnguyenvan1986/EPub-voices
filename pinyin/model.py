@@ -3,7 +3,7 @@
 - đầu vào thành (x, x_length, noise_scale, length_scale, noise_scale_w) như sherpa truyền,
   ghép ba số thành "scales" của Piper;
 - tự thêm ký hiệu đầu câu "^" (id 1) và cuối câu "$" (id 2) như Piper khi huấn luyện.
-Không đổi trọng số. Dùng: make(model_in, model_out, meta: dict)"""
+Dùng: make(model_in, model_out, meta: dict). Không đổi trọng số."""
 import onnx
 from onnx import TensorProto, helper
 

@@ -1,7 +1,7 @@
 """Tạo lexicon chữ Hán -> âm tiết pinyin cho giọng Piper dùng phoneme_type "pinyin"
 (zh_CN-chaowen). Mỗi âm tiết thành: thanh mẫu (hoặc Ø) + vận mẫu + thanh điệu (1-5) + "_"
 (Piper chèn ký hiệu đệm sau mỗi âm tiết). Dữ liệu chữ/từ của pypinyin (giấy phép MIT).
-Chạy: python3 make_pinyin_lexicon.py <file ra>"""
+Dùng: write(dest); hoặc python3 pinyin/make_lexicon.py <file ra>"""
 import sys
 from pypinyin import Style, lazy_pinyin
 from pypinyin.constants import PHRASES_DICT, PINYIN_DICT
@@ -25,7 +25,14 @@ def syllable(s):
     return [ini or 'Ø', fin, tone, '_']
 
 
+# Âm đọc thường gặp nhất khi chữ đứng riêng (pypinyin để âm khác lên đầu)
+OVERRIDES = {'长': 'chang2', '得': 'de5'}
+PUNCT = '，。、？！：；'
+
+
 def convert(word):
+    if word in OVERRIDES:
+        return syllable(OVERRIDES[word])
     out = []
     for s in lazy_pinyin(word, style=Style.TONE3, neutral_tone_with_five=True, v_to_u=False):
         p = syllable(s)
@@ -35,8 +42,7 @@ def convert(word):
     return out
 
 
-def main():
-    dest = sys.argv[1]
+def write(dest):
     words = {chr(cp) for cp in PINYIN_DICT}
     words |= {w for w in PHRASES_DICT if 2 <= len(w) <= 6}
     n = 0
@@ -47,8 +53,11 @@ def main():
             p = convert(w)
             if p:
                 f.write(w + ' ' + ' '.join(p) + '\n'); n += 1
+        # Dấu câu: Piper chèn "_" sau dấu câu như sau âm tiết
+        for c in PUNCT:
+            f.write(f'{c} {c} _\n')
     print(f'{n} mục -> {dest}')
 
 
 if __name__ == '__main__':
-    main()
+    write(sys.argv[1])

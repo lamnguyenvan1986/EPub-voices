@@ -65,8 +65,15 @@ def synthesize(voice: dict, work: Path) -> tuple[np.ndarray, int]:
         model = next(folder.glob('*.onnx'))
 
     lexicon = work / 'lexicon.txt'
-    download(voice['lexicon'], lexicon)
     rule_fsts = ''
+    noise = {}
+    if voice.get('bundled'):
+        # Giọng pinyin (Chaowen): lexicon và luật đọc số nằm trong gói
+        lexicon = folder / 'lexicon.txt'
+        rule_fsts = ','.join(str(folder / f) for f in ('date.fst', 'phone.fst', 'number.fst'))
+        noise = {'noise_scale': 0.5, 'noise_scale_w': 0.333}
+    else:
+        download(voice['lexicon'], lexicon)
     if voice.get('tn'):
         tn_dir = work / 'tn'
         tn_dir.mkdir()
@@ -82,6 +89,7 @@ def synthesize(voice: dict, work: Path) -> tuple[np.ndarray, int]:
                 model=str(model),
                 tokens=str(folder / 'tokens.txt'),
                 lexicon=str(lexicon),
+                **noise,
             ),
             num_threads=2,
         ),
@@ -131,7 +139,7 @@ def main() -> None:
     for voice in voices:
         if only and voice['id'] not in only:
             continue
-        if not voice.get('lexicon'):
+        if not voice.get('lexicon') and not voice.get('bundled'):
             print(f"{voice['id']}: bỏ qua, chưa có lexicon", flush=True)
             continue
         print(f"{voice['id']}", flush=True)
