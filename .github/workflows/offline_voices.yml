@@ -37,8 +37,17 @@ jobs:
               --notes "Gói giọng Piper tiếng Việt cho sherpa-onnx, app LibriAudio tải về khi chọn trong Cài đặt > Giọng đọc. Nguồn ghi trong MODEL_CARD của từng gói. Do workflow offline_voices.yml tạo, đừng sửa tay."
           fi
           gh release upload tts-voices build/offline_voices/*.tar.bz2 --clobber
+          # Xoá gói của giọng đã bỏ khỏi package.py (vd. giọng không rõ giấy phép)
+          for asset in $(gh release view tts-voices --json assets --jq '.assets[].name'); do
+            if [ ! -f "build/offline_voices/$asset" ]; then
+              echo "Xoá gói cũ $asset"
+              gh release delete-asset tts-voices "$asset" --yes
+            fi
+          done
       - name: Đưa model gốc cho bản web lên nhánh web
         run: |
+          # Không còn giọng nào cần bản web ở đây thì nhánh web chỉ còn README
+          mkdir -p build/offline_voices/web
           cd build/offline_voices/web
           git init -q -b web
           git config user.name "github-actions[bot]"

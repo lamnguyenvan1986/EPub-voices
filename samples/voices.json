@@ -11,127 +11,6 @@
     }
   },
   {
-    "id": "vi_VN-maiphuong-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-maiphuong-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-thanhphuong2-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-thanhphuong2-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-banmai-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-banmai-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-phuongtrang-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-phuongtrang-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-minhthu-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-minhthu-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-vunga-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-vunga-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-yannew-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-yannew-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-lacphi-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-lacphi-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-deepman3909-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-deepman3909-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-infore-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-infore-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-misuka-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-misuka-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
     "id": "vi_VN-tv12-medium",
     "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-tv12-medium.tar.bz2",
     "language": "vi",
@@ -231,127 +110,6 @@
     }
   },
   {
-    "id": "vi_VN-tt-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-tt-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-mwe-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-mwe-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-nh-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-nh-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-manhdung-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-manhdung-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-minhquang-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-minhquang-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-minhkhang-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-minhkhang-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-taian4-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-taian4-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-adam1-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-adam1-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-duyoryx3175-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-duyoryx3175-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-chieuthanh-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-chieuthanh-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
-    "id": "vi_VN-thientam-medium",
-    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-vi_VN-thientam-medium.tar.bz2",
-    "language": "vi",
-    "text": "Xin chào, đây là giọng đọc sách của bạn.",
-    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-vi.txt",
-    "tn": {
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vietnamese-tn.tar.bz2",
-      "path": "vietnamese-tn/vietnamese_tn.fst"
-    }
-  },
-  {
     "id": "en_US-amy-medium",
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-amy-medium.tar.bz2",
     "language": "en",
@@ -363,8 +121,30 @@
     }
   },
   {
-    "id": "en_US-ryan-medium",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ryan-medium.tar.bz2",
+    "id": "en_US-kristin-medium",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-kristin-medium.tar.bz2",
+    "language": "en",
+    "text": "Hello, this is your reading voice.",
+    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+    "tn": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/english-tn.tar.bz2",
+      "path": "english-tn/english_tn.fst"
+    }
+  },
+  {
+    "id": "en_US-norman-medium",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-norman-medium.tar.bz2",
+    "language": "en",
+    "text": "Hello, this is your reading voice.",
+    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+    "tn": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/english-tn.tar.bz2",
+      "path": "english-tn/english_tn.fst"
+    }
+  },
+  {
+    "id": "en_US-john-medium",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-john-medium.tar.bz2",
     "language": "en",
     "text": "Hello, this is your reading voice.",
     "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
@@ -376,14 +156,6 @@
   {
     "id": "en_GB-jenny_dioco-medium",
     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-jenny_dioco-medium.tar.bz2",
-    "language": "en",
-    "text": "Hello, this is your reading voice.",
-    "lexicon": null,
-    "tn": null
-  },
-  {
-    "id": "en_GB-alan-medium",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-alan-medium.tar.bz2",
     "language": "en",
     "text": "Hello, this is your reading voice.",
     "lexicon": null,
@@ -451,22 +223,6 @@
     "language": "pl",
     "text": "Cześć, to jest twój głos lektora.",
     "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-pl.txt",
-    "tn": null
-  },
-  {
-    "id": "tr_TR-dfki-medium",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-tr_TR-dfki-medium.tar.bz2",
-    "language": "tr",
-    "text": "Merhaba, bu sizin okuma sesiniz.",
-    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-tr.txt",
-    "tn": null
-  },
-  {
-    "id": "id_ID-news_tts-medium",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-id_ID-news_tts-medium.tar.bz2",
-    "language": "id",
-    "text": "Halo, ini suara pembaca Anda.",
-    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-id.txt",
     "tn": null
   },
   {
