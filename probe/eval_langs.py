@@ -135,10 +135,6 @@ for path, lang, sids, base in VOICES:
     onnx.save(m, W/f'{vid}.onnx')
     lex, tn = lexicon(lang)
     variants = [('tách', lex, False)]
-    if any(a + b in pim for a, b in CLUSTERS):
-        ml = W/f'lex-{lang}-merged.txt'
-        if not ml.exists(): merged_lexicon(lex, ml)
-        variants.append(('gộp', ml, True))
     print(f'== {vid} ({"đang có" if base else "mới"}), speakers {cfg.get("num_speakers",1)} '
           f'{cfg.get("speaker_id_map", {})}, ký hiệu nhiều chữ: {multi}', flush=True)
     for label, lx, keep_multi in variants:
@@ -153,7 +149,7 @@ for path, lang, sids, base in VOICES:
             print(f'  {label}: lỗi tạo engine {e}', flush=True); continue
         for sid in sids:
             E = N = 0
-            for ref in TEXT[lang]:
+            for ref in TEXT[lang] * 2:
                 a = tts.generate(ref, sid=sid, speed=1.0)
                 st = asr(lang).create_stream(); st.accept_waveform(a.sample_rate, a.samples); asr(lang).decode_stream(st)
                 r, h = norm(ref), norm(st.result.text)
