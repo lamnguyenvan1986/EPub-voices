@@ -11,4 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install sherpa-onnx==2.0.4 onnx
-      - run: python3 probe/eval_langs.py c10ece1aade47bb51c153c893d14e5bf8e5b7117 || python3 probe/eval_langs.py main
+      - run: |
+          SHA=$(curl -s https://huggingface.co/api/models/rhasspy/piper-voices | python3 -c "import json,sys;print(json.load(sys.stdin)['sha'])")
+          echo "SHA_MAIN=$SHA"
+          python3 probe/eval_langs.py $SHA

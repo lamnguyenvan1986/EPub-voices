@@ -39,29 +39,20 @@ TEXT = {
 }
 # (thư mục, ngôn ngữ, các sid, là giọng đang có)
 VOICES = [
- ('en/en_US/kristin/medium', 'en', [0], True),
  ('en/en_US/ljspeech/medium', 'en', [0], False),
  ('en/en_US/mike/medium', 'en', [0], False),
  ('en/en_US/sam/medium', 'en', [0], False),
  ('de/de_DE/thorsten/medium', 'de', [0], True),
  ('de/de_DE/kerstin/medium', 'de', [0], False),
- ('fr/fr_FR/siwis/medium', 'fr', [0], True),
  ('fr/fr_FR/upmc/medium', 'fr', [0, 1], False),
- ('es/es_ES/davefx/medium', 'es', [0], True),
  ('es/es_ES/sharvard/medium', 'es', [0, 1], False),
  ('es/es_MX/ald/medium', 'es', [0], False),
  ('pt/pt_BR/faber/medium', 'pt', [0], True),
  ('pt/pt_BR/cadu/medium', 'pt', [0], False),
- ('pt/pt_BR/jeff/medium', 'pt', [0], False),
  ('pt/pt_BR/edresson/medium', 'pt', [0], False),
- ('pt/pt_PT/tugão/medium', 'pt', [0], False),
  ('ru/ru_RU/dmitri/medium', 'ru', [0], True),
  ('ru/ru_RU/denis/medium', 'ru', [0], False),
  ('ru/ru_RU/natasha/medium', 'ru', [0], False),
- ('pl/pl_PL/gosia/medium', 'pl', [0], True),
- ('pl/pl_PL/darkman/medium', 'pl', [0], False),
- ('pl/pl_PL/mc_speech/medium', 'pl', [0], False),
- ('it/it_IT/paola/medium', 'it', [0], True),
 ]
 CLUSTERS = [('a', 'ɪ'), ('a', 'ʊ'), ('e', 'ɪ'), ('o', 'ʊ'), ('ɔ', 'ɪ')]
 
@@ -156,3 +147,5 @@ for path, lang, sids, base in VOICES:
                 E += ed(r, h); N += len(r)
                 if ref is TEXT[lang][0]: print(f'  [{label} sid{sid}] {st.result.text}', flush=True)
             print(f'  {label} sid {sid}: lỗi {100*E/N:.1f}%', flush=True)
+    import hashlib
+    print(f'  md5 {hashlib.md5(open(W/f"{vid}.raw.onnx","rb").read()).hexdigest()}', flush=True)
