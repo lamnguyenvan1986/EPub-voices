@@ -295,5 +295,96 @@
     "text": "你好，这是你的朗读声音。",
     "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-zh.txt",
     "tn": null
+  },
+  {
+    "id": "en_US-mike-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-en_US-mike-medium.tar.bz2",
+    "language": "en",
+    "text": "Hello, this is your reading voice.",
+    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+    "tn": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/english-tn.tar.bz2",
+      "path": "english-tn/english_tn.fst"
+    }
+  },
+  {
+    "id": "en_US-sam-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-en_US-sam-medium.tar.bz2",
+    "language": "en",
+    "text": "Hello, this is your reading voice.",
+    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+    "tn": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/english-tn.tar.bz2",
+      "path": "english-tn/english_tn.fst"
+    }
+  },
+  {
+    "id": "en_US-ljspeech-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-en_US-ljspeech-medium.tar.bz2",
+    "language": "en",
+    "text": "Hello, this is your reading voice.",
+    "lexicon": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+    "tn": {
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/english-tn.tar.bz2",
+      "path": "english-tn/english_tn.fst"
+    }
+  },
+  {
+    "id": "de_DE-kerstin-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-de_DE-kerstin-medium.tar.bz2",
+    "language": "de",
+    "text": "Hallo, das ist deine Vorlesestimme.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-de.txt",
+    "tn": null
+  },
+  {
+    "id": "fr_FR-upmc_jessica-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-fr_FR-upmc-medium.tar.bz2",
+    "language": "fr",
+    "text": "Bonjour, voici votre voix de lecture.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-fr.txt",
+    "tn": null
+  },
+  {
+    "id": "fr_FR-upmc_pierre-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-fr_FR-upmc-medium.tar.bz2",
+    "language": "fr",
+    "text": "Bonjour, voici votre voix de lecture.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-fr.txt",
+    "tn": null,
+    "sid": 1
+  },
+  {
+    "id": "es_ES-sharvard_m-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-es_ES-sharvard-medium.tar.bz2",
+    "language": "es",
+    "text": "Hola, esta es tu voz de lectura.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-es.txt",
+    "tn": null
+  },
+  {
+    "id": "es_ES-sharvard_f-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-es_ES-sharvard-medium.tar.bz2",
+    "language": "es",
+    "text": "Hola, esta es tu voz de lectura.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-es.txt",
+    "tn": null,
+    "sid": 1
+  },
+  {
+    "id": "pt_BR-cadu-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-pt_BR-cadu-medium.tar.bz2",
+    "language": "pt",
+    "text": "Olá, esta é a sua voz de leitura.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-pt.txt",
+    "tn": null
+  },
+  {
+    "id": "ru_RU-natasha-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-ru_RU-natasha-medium.tar.bz2",
+    "language": "ru",
+    "text": "Здравствуйте, это ваш голос для чтения.",
+    "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-ru.txt",
+    "tn": null
   }
 ]

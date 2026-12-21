@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Đóng gói giọng Piper tiếng Việt của cộng đồng thành gói sherpa-onnx.
+"""Đóng gói giọng Piper (tiếng Việt của cộng đồng và vài giọng ngôn ngữ khác) thành gói sherpa-onnx.
 
 Mỗi gói vits-piper-<id>.tar.bz2 có cùng cấu trúc với gói của sherpa-onnx để app
 tải và giải nén như giọng VAIS1000 (không kèm espeak-ng-data: sherpa-onnx 2.x đọc bằng
@@ -111,6 +111,45 @@ VOICES.append({
              'rhasspy/piper-voices.\n'),
 })
 
+# Giọng ngôn ngữ khác bản mới trên rhasspy/piper-voices (thêm 2026-12-21), ghim commit.
+# Gói sherpa-onnx tts-models của các giọng này là bản cũ (có thể huấn luyện tiếp từ
+# en_US-lessac, dữ liệu chỉ cho nghiên cứu) nên đóng gói lại từ bản mới. Đã thử đọc bằng
+# sherpa-onnx 2.0.4 + lexicon của app và cho Whisper nghe lại; bỏ giọng đọc sai nhiều
+# (pt_BR jeff, pt_PT tugão, pl_PL darkman/mc_speech, es_MX ald, ru_RU denis, pt_BR edresson).
+# (id, ngôn ngữ, tên ngôn ngữ, thư mục, md5, mô tả nguồn/giấy phép)
+_RHASSPY = ('https://huggingface.co/rhasspy/piper-voices/resolve/'
+            '496a42ec36e99a5b544de784a102fbbb35b9967d')
+RHASSPY_FILES = [
+    ('en_US-mike-medium', 'en', 'English', 'en/en_US/mike/medium',
+     '4d59d1813484bedfb99a44204ce6e991', 'Mike, nam. Dữ liệu OHF-Voice/voice-datasets, CC0.'),
+    ('en_US-sam-medium', 'en', 'English', 'en/en_US/sam/medium',
+     '30617b087cfcfbb5ec3acfcdbb7da121',
+     'Sam, giọng phi nhị nguyên. Dữ liệu Sam-Accenture-Non-Binary-Voice, Apache-2.0.'),
+    ('en_US-ljspeech-medium', 'en', 'English', 'en/en_US/ljspeech/medium',
+     '109d552e9dd78d92d1169a7edd6de38d', 'LJSpeech, nữ. Dữ liệu LJ Speech, phạm vi công cộng.'),
+    ('de_DE-kerstin-medium', 'de', 'German', 'de/de_DE/kerstin/medium',
+     '0013e471e4790f35b89d140b7fec8706', 'Kerstin, nữ. Dữ liệu OHF-Voice/voice-datasets, CC0.'),
+    ('fr_FR-upmc-medium', 'fr', 'French', 'fr/fr_FR/upmc/medium',
+     '4ba2957995b89edfef5596b031015efb',
+     'UPMC, 2 người đọc: Jessica (nữ, sid 0), Pierre (nam, sid 1). Dữ liệu MaryTTS '
+     'upmc-jessica/pierre, CC BY-SA 4.0.'),
+    ('es_ES-sharvard-medium', 'es', 'Spanish', 'es/es_ES/sharvard/medium',
+     'f1c228def498dbfefe3b946369510748',
+     'Sharvard, 2 người đọc: nam (sid 0), nữ (sid 1). Dữ liệu Sharvard (Đại học Edinburgh), '
+     'CC BY 3.0.'),
+    ('pt_BR-cadu-medium', 'pt', 'Portuguese', 'pt/pt_BR/cadu/medium',
+     '323b2ccfbe2d82de949cac94813855e7', 'Cadu. Dữ liệu OHF-Voice/voice-datasets, CC0.'),
+    ('ru_RU-natasha-medium', 'ru', 'Russian', 'ru/ru_RU/natasha/medium',
+     '6df7d9f7b24daefa589c92bc83eea408', 'Natasha, nữ. Dữ liệu SOVA TTS, CC BY 4.0.'),
+]
+VOICES += [
+    {'id': vid, 'lang': lang, 'language': language,
+     'model': f'{_RHASSPY}/{folder}/{vid}.onnx', 'md5': digest, 'web': False,
+     'card': (f'Giọng Piper {vid}: {about}\nNguồn: https://huggingface.co/rhasspy/piper-voices '
+              f'({folder}), xem MODEL_CARD gốc ở đó.\n')}
+    for vid, lang, language, folder, digest, about in RHASSPY_FILES
+]
+
 CARD_FOOTER = ('\nĐóng gói lại cho sherpa-onnx để dùng trong app LibriAudio: thêm metadata '
                'sherpa-onnx vào .onnx, tạo tokens.txt từ phoneme_id_map. Không đổi trọng số.\n')
 
@@ -157,12 +196,15 @@ def package(voice, out_dir, work):
         raise SystemExit(f'{vid}: md5 không khớp, model gốc đã đổi')
     with open(config_path, encoding='utf-8') as f:
         config = json.load(f)
-    if not config['espeak']['voice'].startswith('vi') or '1' not in config['phoneme_id_map']:
-        raise SystemExit(f'{vid}: không phải model tiếng Việt có ký hiệu thanh điệu')
+    lang = voice.get('lang', 'vi')
+    if not config['espeak']['voice'].startswith(lang):
+        raise SystemExit(f'{vid}: model không phải ngôn ngữ {lang}')
+    if lang == 'vi' and '1' not in config['phoneme_id_map']:
+        raise SystemExit(f'{vid}: model tiếng Việt không có ký hiệu thanh điệu')
 
     model = onnx.load(raw)
     meta = {
-        'model_type': 'vits', 'comment': 'piper', 'language': 'Vietnamese',
+        'model_type': 'vits', 'comment': 'piper', 'language': voice.get('language', 'Vietnamese'),
         # vi, vi-vn-x-central (giọng Trung) hoặc vi-vn-x-south (giọng Nam)
         'voice': config['espeak']['voice'],
         'has_espeak': '1', 'n_speakers': str(config.get('num_speakers', 1)),
