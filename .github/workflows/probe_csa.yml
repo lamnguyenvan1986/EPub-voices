@@ -1,0 +1,15 @@
+# Tạm thời: thử giọng CSA v3 trước khi thêm vào app (chỉ chạy trên nhánh này).
+name: Probe CSA
+on:
+  push:
+    branches: [claude/probe-csa]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sherpa-onnx==2.0.4 onnx soundfile
+      - run: python3 probe/eval_csa.py
