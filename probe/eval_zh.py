@@ -9,7 +9,7 @@ HF = 'https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de7
 REL = 'https://github.com/k2-fsa/sherpa-onnx/releases/download'
 SENTS = ['我今天去银行取钱，然后走路回家。', '这本书很长，我还没有读完。',
          '他是一个很有名的医生，大家都很尊敬他。', '春天来了，公园里的花都开了。',
-         '请你把门关上，外面太吵了。', '我们明天早上八点在学校门口见面。']
+         '请你把门关上，外面太吵了。', '我们明天早上8点在学校门口见面。']
 
 def get(url, dest):
     if not Path(dest).exists():
@@ -23,19 +23,18 @@ with open(W/'cw-tokens.txt', 'w', encoding='utf-8') as f:
     for s, ids in cfg['phoneme_id_map'].items():
         if s.strip(): f.write(f'{s} {ids[0]}\n')
 
-def make_model(dest, meta):
-    m = onnx.load(W/'cw.raw.onnx'); del m.metadata_props[:]
-    for k, v in meta.items():
-        p = m.metadata_props.add(); p.key, p.value = k, v
-    onnx.save(m, dest)
-
+sys.path.insert(0, 'probe')
+import pinyin_model
 base = {'model_type': 'vits', 'language': 'Chinese', 'n_speakers': '1',
-        'sample_rate': str(cfg['audio']['sample_rate']), 'add_blank': '0'}
-make_model(W/'cw-plain.onnx', {**base, 'comment': 'pinyin'})
-make_model(W/'cw-jieba.onnx', {**base, 'comment': 'pinyin', 'jieba': '1'})
-
+        'sample_rate': str(cfg['audio']['sample_rate']), 'add_blank': '0', 'comment': 'pinyin', 'jieba': '1'}
+pinyin_model.make(W/'cw.raw.onnx', W/'cw.onnx', base)
+with open(W/'lex-pinyin.txt', 'a', encoding='utf-8') as f:
+    for c in '，。、？！：；': f.write(f'{c} {c} _\n')
 get(f'{REL}/tts-models/vits-melo-tts-zh_en.tar.bz2', W/'melo.tar.bz2')
 tarfile.open(W/'melo.tar.bz2').extractall(W, filter='data')
+D = W/'vits-melo-tts-zh_en'
+FSTS = f'{D}/date.fst,{D}/phone.fst,{D}/number.fst'
+
 get(f'{REL}/asr-models/sherpa-onnx-paraformer-zh-2023-09-14.tar.bz2', W/'asr.tar.bz2')
 tarfile.open(W/'asr.tar.bz2').extractall(W, filter='data')
 A = W/'sherpa-onnx-paraformer-zh-2023-09-14'
@@ -54,10 +53,10 @@ def cer(r, h):
         for j, y in enumerate(h, 1): p, d[j] = d[j], min(d[j]+1, d[j-1]+1, p+(x != y))
     return d[-1], len(r)
 
-def run(label, vits, noise=(0.667, 0.8)):
+def run(label, vits, noise=(0.667, 0.8), fsts=''):
     try:
         tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-            vits=sherpa_onnx.OfflineTtsVitsModelConfig(noise_scale=noise[0], noise_scale_w=noise[1], **vits), num_threads=4)))
+            vits=sherpa_onnx.OfflineTtsVitsModelConfig(noise_scale=noise[0], noise_scale_w=noise[1], **vits), num_threads=4), rule_fsts=fsts))
     except Exception as e:
         print(label, 'lỗi', e, flush=True); return
     E = N = 0; dur = 0
@@ -70,6 +69,6 @@ def run(label, vits, noise=(0.667, 0.8)):
     print(f'{label}: chữ sai {100*E/N:.1f}%, {dur:.1f}s', flush=True)
 
 run('huayan (đang có)', dict(model=str(next(HY.glob('*.onnx'))), tokens=str(HY/'tokens.txt'), lexicon=str(W/'lex-zh.txt')))
-run('chaowen lexicon', dict(model=str(W/'cw-plain.onnx'), tokens=str(W/'cw-tokens.txt'), lexicon=str(W/'lex-pinyin.txt')))
-run('chaowen lexicon noise piper', dict(model=str(W/'cw-plain.onnx'), tokens=str(W/'cw-tokens.txt'), lexicon=str(W/'lex-pinyin.txt')), (0.5, 0.333))
-run('chaowen jieba', dict(model=str(W/'cw-jieba.onnx'), tokens=str(W/'cw-tokens.txt'), lexicon=str(W/'lex-pinyin.txt'), dict_dir=str(W/'vits-melo-tts-zh_en/dict')), (0.5, 0.333))
+CW = dict(model=str(W/'cw.onnx'), tokens=str(W/'cw-tokens.txt'), lexicon=str(W/'lex-pinyin.txt'))
+run('chaowen noise mặc định', CW, fsts=FSTS)
+run('chaowen noise piper', CW, (0.5, 0.333), fsts=FSTS)
