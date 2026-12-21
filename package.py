@@ -96,6 +96,21 @@ VOICES += [
     for vid, label, model, config, digest in HF_FILES
 ]
 
+# CSA Voice v3 của CakeByVPBank (giấy phép MIT), thêm 2026-12-21: một model 5 người đọc
+# (sid 0 Ngọc Lan, 1 Minh Anh, 2 Quang Huy (nam), 3 Thu Hà, 4 Yến Nhi (miền Nam)). App chọn
+# người đọc bằng sid nên 5 giọng dùng chung một gói. Ghim commit trên Hugging Face.
+_CSA = ('https://huggingface.co/CakeByVPBank/piper-pgl-v4-vi_VN-version39_epoch39/resolve/'
+        '8ea50134bea762f6a1faac671e1a33c41871289c/vi_VN-csa-voice-piper-v3-medium.onnx')
+VOICES.append({
+    'id': 'vi_VN-csa-medium', 'model': _CSA, 'web': False,
+    'card': ('Giọng Piper tiếng Việt "CSA Voice v3", 5 người đọc: Ngọc Lan, Minh Anh, '
+             'Quang Huy (nam), Thu Hà, Yến Nhi (miền Nam).\n'
+             'Nguồn: https://huggingface.co/CakeByVPBank/piper-pgl-v4-vi_VN-version39_epoch39 '
+             '(CakeByVPBank). Giấy phép: MIT.\n'
+             'Dựa trên Piper TTS (Michael Hansen, https://github.com/OHF-Voice/piper1-gpl) và '
+             'rhasspy/piper-voices.\n'),
+})
+
 CARD_FOOTER = ('\nĐóng gói lại cho sherpa-onnx để dùng trong app LibriAudio: thêm metadata '
                'sherpa-onnx vào .onnx, tạo tokens.txt từ phoneme_id_map. Không đổi trọng số.\n')
 

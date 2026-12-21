@@ -19,6 +19,7 @@ trong voices.json), giọng tiếng Việt và tiếng Anh Mỹ thêm luật TN 
 
 import json
 import subprocess
+import time
 import sys
 import tarfile
 import tempfile
@@ -44,8 +45,9 @@ def download(url: str, dest: Path) -> None:
                 while chunk := r.read(1 << 20):
                     f.write(chunk)
             return
-        except Exception as e:  # mạng chập chờn: thử lại
+        except Exception as e:  # mạng chập chờn hoặc gói đang được đưa lên lại: chờ rồi thử
             print(f'  lỗi tải ({e}), thử lại', flush=True)
+            time.sleep(30 * (attempt + 1))
     raise RuntimeError(f'không tải được {url}')
 
 
@@ -87,7 +89,9 @@ def synthesize(voice: dict, work: Path) -> tuple[np.ndarray, int]:
     )
     tts = sherpa_onnx.OfflineTts(config)
     text = VI_TEXT if voice['language'] == 'vi' else voice['text']
-    audio = tts.generate(text, sid=0, speed=1.0)
+    # Model nhiều người đọc (CSA): "sid" chọn người đọc, "length_scale" là tốc độ khuyên dùng
+    audio = tts.generate(text, sid=voice.get('sid', 0),
+                         speed=1.0 / voice.get('length_scale', 1.0))
     return np.asarray(audio.samples, dtype=np.float32), audio.sample_rate
 
 
