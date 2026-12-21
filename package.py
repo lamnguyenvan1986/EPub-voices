@@ -202,26 +202,6 @@ VOICES.append({
 })
 _MELO = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2'
 
-# Giọng tiếng Trung Chaowen (CC0, 2026-12-21): huấn luyện bằng pinyin (phoneme_type "pinyin")
-# chứ không phải âm vị espeak. Gói kèm lexicon chữ Hán -> pinyin (dữ liệu pypinyin, MIT),
-# luật đọc số/ngày/điện thoại (*.fst của gói vits-melo-tts-zh_en của sherpa-onnx) và model
-# đã sửa đầu vào để sherpa-onnx đọc qua đường vits thường (pinyin/model.py). Bản web tải
-# model gốc trên Hugging Face, lexicon trên nhánh web.
-VOICES.append({
-    'id': 'zh_CN-chaowen-medium', 'lang': 'cmn', 'language': 'Chinese', 'pinyin': True,
-    'model': f'{_RHASSPY}/zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx',
-    'web': False,
-    'card': ('Giọng Piper zh_CN-chaowen-medium (超文, nam, tiếng phổ thông). Dữ liệu '
-             'OHF-Voice/voice-datasets, CC0. Nguồn: https://huggingface.co/rhasspy/piper-voices '
-             '(zh/zh_CN/chaowen/medium).\n'
-             'lexicon.txt: chữ/từ Hán -> pinyin, sinh từ dữ liệu pypinyin (MIT, '
-             'https://github.com/mozillazg/python-pinyin). date.fst, phone.fst, number.fst: '
-             'từ gói vits-melo-tts-zh_en của sherpa-onnx (k2-fsa, Apache-2.0).\n'
-             'Model đã sửa đầu vào (x, x_length, noise_scale, length_scale, noise_scale_w; tự '
-             'thêm ^ và $) để sherpa-onnx đọc bằng lexicon nhiều ký tự. Không đổi trọng số.\n'),
-})
-_MELO = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2'
-
 CARD_FOOTER = ('\nĐóng gói lại cho sherpa-onnx để dùng trong app LibriAudio: thêm metadata '
                'sherpa-onnx vào .onnx, tạo tokens.txt từ phoneme_id_map. Không đổi trọng số.\n')
 
