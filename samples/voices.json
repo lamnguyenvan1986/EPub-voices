@@ -386,5 +386,14 @@
     "text": "Здравствуйте, это ваш голос для чтения.",
     "lexicon": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-lexicons/lexicon-ru.txt",
     "tn": null
+  },
+  {
+    "id": "zh_CN-chaowen-medium",
+    "url": "https://github.com/lamnguyenvan1986/EPub-voices/releases/download/tts-voices/vits-piper-zh_CN-chaowen-medium.tar.bz2",
+    "language": "zh",
+    "text": "你好，这是你的朗读声音。",
+    "bundled": true,
+    "lexicon": null,
+    "tn": null
   }
 ]

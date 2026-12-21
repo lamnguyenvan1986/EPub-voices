@@ -25,6 +25,8 @@ import urllib.request
 
 import onnx
 
+from pinyin import make_lexicon, model as pinyin_model
+
 # Chỉ giữ giọng có giấy phép cho phép phân phối (2026-12-21). Đã bỏ: InfoRe
 # (phatjkk/vits-tts-vietnamese) và Misuka (lenhuthuc/Misuka): kho gốc không ghi giấy phép;
 # 17 giọng NGHI-TTS (bản sao trên Google Drive): model không có giấy phép, nhiều giọng
@@ -150,6 +152,26 @@ VOICES += [
     for vid, lang, language, folder, digest, about in RHASSPY_FILES
 ]
 
+# Giọng tiếng Trung Chaowen (CC0, 2026-12-21): huấn luyện bằng pinyin (phoneme_type "pinyin")
+# chứ không phải âm vị espeak. Gói kèm lexicon chữ Hán -> pinyin (dữ liệu pypinyin, MIT),
+# luật đọc số/ngày/điện thoại (*.fst của gói vits-melo-tts-zh_en của sherpa-onnx) và model
+# đã sửa đầu vào để sherpa-onnx đọc qua đường vits thường (pinyin/model.py). Bản web tải
+# model gốc trên Hugging Face, lexicon trên nhánh web.
+VOICES.append({
+    'id': 'zh_CN-chaowen-medium', 'lang': 'cmn', 'language': 'Chinese', 'pinyin': True,
+    'model': f'{_RHASSPY}/zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx',
+    'web': False,
+    'card': ('Giọng Piper zh_CN-chaowen-medium (超文, nam, tiếng phổ thông). Dữ liệu '
+             'OHF-Voice/voice-datasets, CC0. Nguồn: https://huggingface.co/rhasspy/piper-voices '
+             '(zh/zh_CN/chaowen/medium).\n'
+             'lexicon.txt: chữ/từ Hán -> pinyin, sinh từ dữ liệu pypinyin (MIT, '
+             'https://github.com/mozillazg/python-pinyin). date.fst, phone.fst, number.fst: '
+             'từ gói vits-melo-tts-zh_en của sherpa-onnx (k2-fsa, Apache-2.0).\n'
+             'Model đã sửa đầu vào (x, x_length, noise_scale, length_scale, noise_scale_w; tự '
+             'thêm ^ và $) để sherpa-onnx đọc bằng lexicon nhiều ký tự. Không đổi trọng số.\n'),
+})
+_MELO = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2'
+
 CARD_FOOTER = ('\nĐóng gói lại cho sherpa-onnx để dùng trong app LibriAudio: thêm metadata '
                'sherpa-onnx vào .onnx, tạo tokens.txt từ phoneme_id_map. Không đổi trọng số.\n')
 
@@ -202,6 +224,47 @@ def package(voice, out_dir, work):
     if lang == 'vi' and '1' not in config['phoneme_id_map']:
         raise SystemExit(f'{vid}: model tiếng Việt không có ký hiệu thanh điệu')
 
+    if voice.get('pinyin'):
+        _package_pinyin(voice, config, raw, dest, out_dir, work)
+    else:
+        _package_espeak(voice, config, raw, dest, out_dir)
+    archive = os.path.join(out_dir, f'{name}.tar.bz2')
+    with tarfile.open(archive, 'w:bz2') as tar:
+        tar.add(dest, arcname=name)
+    print('Xong', archive, flush=True)
+
+
+def _package_pinyin(voice, config, raw, dest, out_dir, work):
+    vid = voice['id']
+    pinyin_model.make(raw, os.path.join(dest, f'{vid}.onnx'), {
+        'model_type': 'vits', 'comment': 'pinyin', 'language': 'Chinese', 'jieba': '1',
+        'add_blank': '0', 'n_speakers': str(config.get('num_speakers', 1)),
+        'sample_rate': str(config['audio']['sample_rate']),
+    })
+    with open(os.path.join(dest, 'tokens.txt'), 'w', encoding='utf-8') as f:
+        for symbol, ids in config['phoneme_id_map'].items():
+            if symbol.strip():
+                f.write(f'{symbol} {ids[0]}\n')
+    lexicon = os.path.join(dest, 'lexicon.txt')
+    make_lexicon.write(lexicon)
+    melo = os.path.join(work, 'melo.tar.bz2')
+    if not os.path.exists(melo):
+        fetch(_MELO, melo)
+    with tarfile.open(melo) as tar:
+        for fst in ('date.fst', 'phone.fst', 'number.fst'):
+            src = tar.extractfile(f'vits-melo-tts-zh_en/{fst}')
+            with open(os.path.join(dest, fst), 'wb') as f:
+                shutil.copyfileobj(src, f)
+    with open(os.path.join(dest, 'MODEL_CARD'), 'w', encoding='utf-8') as f:
+        f.write(voice['card'])
+    web_dir = os.path.join(out_dir, 'web')
+    os.makedirs(web_dir, exist_ok=True)
+    shutil.copy(lexicon, os.path.join(web_dir, f'{vid}.lexicon.txt'))
+
+
+def _package_espeak(voice, config, raw, dest, out_dir):
+    vid = voice['id']
+    config_path = os.path.join(dest, f'{vid}.onnx.json')
     model = onnx.load(raw)
     meta = {
         'model_type': 'vits', 'comment': 'piper', 'language': voice.get('language', 'Vietnamese'),
@@ -225,11 +288,6 @@ def package(voice, out_dir, work):
     # (raw.githubusercontent.com cho phép CORS). Giọng trên Hugging Face thì web tải thẳng.
     if voice.get('web', True):
         _copy_web(raw, config_path, vid, out_dir)
-
-    archive = os.path.join(out_dir, f'{name}.tar.bz2')
-    with tarfile.open(archive, 'w:bz2') as tar:
-        tar.add(dest, arcname=name)
-    print('Xong', archive, flush=True)
 
 
 def _copy_web(raw, config_path, vid, out_dir):
