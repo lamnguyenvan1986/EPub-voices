@@ -49,10 +49,6 @@ HF_FILES = [
      'https://huggingface.co/Phamhapaa1/Model-Piper/resolve/72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912/Model/B%C3%B4ng%20C%C3%BAc%F0%9F%92%9D.onnx',
      'https://huggingface.co/Phamhapaa1/Model-Piper/resolve/72a74aaad0b4981b3cdfdfd773ce25b1a7ba9912/Model/piper.onnx.json',
      '0f0202886845e7ed36aa79a9fb5d7e08'),
-    ('vi_VN-nuphothong-medium', 'Giọng nữ phổ thông',
-     'https://huggingface.co/vongocanhthi/acut-piper-vietnamese/resolve/e70267ed9e3f98f5734640f55b5d625284033ee3/piper/vi/vi_VN/giong_nu_pho_thong/medium/vi_VN-giong_nu_pho_thong-medium.onnx',
-     'https://huggingface.co/vongocanhthi/acut-piper-vietnamese/resolve/e70267ed9e3f98f5734640f55b5d625284033ee3/piper/vi/vi_VN/giong_nu_pho_thong/medium/vi_VN-giong_nu_pho_thong-medium.onnx.json',
-     '640f38a151951bf6d4e0a7f8cdf7b227'),
     ('vi_VN-doanhdoanh-medium', 'Doanh Doanh',
      'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/doanhdoanh.onnx',
      'https://huggingface.co/congchualong/piper-voices/resolve/f792c6a4e0d8c628a109d7b0b54cc4c8ec1726d2/doanhdoanh.onnx.json',
@@ -81,7 +77,6 @@ HF_FILES = [
 HF_LICENSE = {
     'Phamhapaa1/Model-Piper': 'Apache-2.0',
     'congchualong/piper-voices': 'Apache-2.0',
-    'vongocanhthi/acut-piper-vietnamese': 'ghi "other", không nói rõ',
 }
 
 
@@ -144,12 +139,47 @@ RHASSPY_FILES = [
     ('ru_RU-natasha-medium', 'ru', 'Russian', 'ru/ru_RU/natasha/medium',
      '6df7d9f7b24daefa589c92bc83eea408', 'Natasha, nữ. Dữ liệu SOVA TTS, CC BY 4.0.'),
 ]
+# Giọng trước đây app tải gói tts-models của sherpa-onnx (bản cũ, huấn luyện tiếp từ
+# en_US-lessac, dữ liệu lessac chỉ cho nghiên cứu). Bản mới trên rhasspy huấn luyện lại từ
+# hifi_tts_92 (Hi-Fi TTS, CC BY 4.0) hoặc rdh (CC0) nên đóng gói lại (2026-12-21). Gói mang
+# đuôi -v2 để máy đã cài bản cũ tải lại (app xoá thư mục bản cũ).
+RHASSPY_V2_FILES = [
+    ('vi_VN-vais1000-medium', 'vi', 'Vietnamese', 'vi/vi_VN/vais1000/medium',
+     'VAIS1000, nữ. Dữ liệu VAIS-1000 (IEEE DataPort), CC BY 4.0. Huấn luyện tiếp từ '
+     'hifi_tts_92 (Hi-Fi TTS, CC BY 4.0).'),
+    ('fr_FR-siwis-medium', 'fr', 'French', 'fr/fr_FR/siwis/medium',
+     'Siwis, nữ. Dữ liệu SIWIS (Đại học Edinburgh), CC BY 4.0. Huấn luyện tiếp từ hifi_tts_92.'),
+    ('de_DE-thorsten-medium', 'de', 'German', 'de/de_DE/thorsten/medium',
+     'Thorsten, nam. Dữ liệu Thorsten-Voice, CC0. Huấn luyện tiếp từ rdh (CC0).'),
+    ('es_ES-davefx-medium', 'es', 'Spanish', 'es/es_ES/davefx/medium',
+     'Davefx, nam. Dữ liệu OHF-Voice/voice-datasets, CC0. Huấn luyện tiếp từ rdh (CC0).'),
+    ('it_IT-paola-medium', 'it', 'Italian', 'it/it_IT/paola/medium',
+     'Paola, nữ. Dữ liệu OHF-Voice/voice-datasets, CC0. Huấn luyện tiếp từ hifi_tts_92.'),
+    ('pt_BR-faber-medium', 'pt', 'Portuguese', 'pt/pt_BR/faber/medium',
+     'Faber, nam. Dữ liệu OHF-Voice/voice-datasets, CC0. Huấn luyện tiếp từ hifi_tts_92.'),
+    ('ru_RU-dmitri-medium', 'ru', 'Russian', 'ru/ru_RU/dmitri/medium',
+     'Dmitri, nam. Dữ liệu OHF-Voice/voice-datasets, CC0. Huấn luyện tiếp từ hifi_tts_92.'),
+    ('pl_PL-gosia-medium', 'pl', 'Polish', 'pl/pl_PL/gosia/medium',
+     'Gosia, nữ. Dữ liệu OHF-Voice/voice-datasets, CC0. Huấn luyện tiếp từ hifi_tts_92.'),
+]
+
+
+def _rhasspy_card(vid, folder, about):
+    return (f'Giọng Piper {vid}: {about}\nNguồn: https://huggingface.co/rhasspy/piper-voices '
+            f'({folder}), xem MODEL_CARD gốc ở đó.\n')
+
+
 VOICES += [
     {'id': vid, 'lang': lang, 'language': language,
      'model': f'{_RHASSPY}/{folder}/{vid}.onnx', 'md5': digest, 'web': False,
-     'card': (f'Giọng Piper {vid}: {about}\nNguồn: https://huggingface.co/rhasspy/piper-voices '
-              f'({folder}), xem MODEL_CARD gốc ở đó.\n')}
+     'card': _rhasspy_card(vid, folder, about)}
     for vid, lang, language, folder, digest, about in RHASSPY_FILES
+]
+VOICES += [
+    {'id': f'{vid}-v2', 'lang': lang, 'language': language,
+     'model': f'{_RHASSPY}/{folder}/{vid}.onnx', 'web': False,
+     'card': _rhasspy_card(vid, folder, about)}
+    for vid, lang, language, folder, about in RHASSPY_V2_FILES
 ]
 
 # Giọng tiếng Trung Chaowen (CC0, 2026-12-21): huấn luyện bằng pinyin (phoneme_type "pinyin")
